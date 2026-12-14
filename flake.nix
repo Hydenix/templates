@@ -19,23 +19,14 @@
       onlyDirs = removeAttrs entries (
         filter (name: entries.${name} != "directory") (attrNames entries)
       );
-      # trim one trailing newline, if present
-      descriptionOf =
-        name:
-        let
-          raw = readFile (self + "/templates/${name}/description.txt");
-          len = stringLength raw;
-        in
-        if len > 0 && substring (len - 1) 1 raw == "\n" then substring 0 (len - 1) raw else raw;
     in
     {
       templates = mapAttrs (
         name: _:
-        let path = self + "/templates/${name}";
-        in {
-          inherit path;
-          description = descriptionOf name;
+        {
+          path = self + "/templates/${name}";
+          description = self.description;
         }
       ) onlyDirs;
-    };
+    }
 }
