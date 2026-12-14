@@ -6,9 +6,7 @@ on:
     branches: [main]
     paths:
       - "flake.nix"
-      - "flake.lock"
       - "templates/**"
-      - ".mailmap"
       - "scripts/gen_templates_table.py"
   workflow_dispatch:
 
