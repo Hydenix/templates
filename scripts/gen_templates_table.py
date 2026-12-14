@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Regenerate the README 'Available templates' table from Git history."""
+"""Regenerate the README templates table from flake metadata and Git history."""
 
 from pathlib import Path
+import json
 import subprocess
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -10,14 +11,11 @@ MARK_START = "<!-- templates-table:start -->"
 MARK_END = "<!-- templates-table:end -->"
 
 
-def read_one_line(path: Path) -> str:
-    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
-
-
-def git(*args: str) -> str:
+def run(command: list[str], *, input: str | None = None) -> str:
     result = subprocess.run(
-        ["git", *args],
+        command,
         cwd=ROOT,
+        input=input,
         capture_output=True,
         text=True,
         check=True,
@@ -25,24 +23,60 @@ def git(*args: str) -> str:
     return result.stdout.strip()
 
 
+def get_templates() -> dict[str, str]:
+    """Return {template name: description} straight from the flake."""
+    return json.loads(
+        run([
+            "nix", "eval", "--json", ".#templates",
+            "--apply", "ts: builtins.mapAttrs (_: t: t.description) ts",
+        ])
+    )
+
+
+def get_description(directory: str) -> str:
+    metadata = json.loads(
+        run([
+            "nix",
+            "flake",
+            "metadata",
+            "--json",
+            f"./templates/{directory}",
+        ])
+    )
+
+    return metadata.get("description") or ""
+
+
 def get_contributors(directory: str) -> list[tuple[str, str]]:
-    """Return (name, email) pairs ordered by first contribution."""
-    log = git(
+    """Return mailmap-normalized contributors in chronological order."""
+
+    log = run([
+        "git",
         "log",
         "--reverse",
-        "--format=%an%x1f%ae",
+        "--format=%an <%ae>",
         "--",
         f"templates/{directory}/",
+    ])
+
+    if not log:
+        return []
+
+    normalized = run(
+        ["git", "check-mailmap", "--stdin"],
+        input=log,
     )
 
     contributors = []
     seen = set()
 
-    for line in log.splitlines():
-        if not line:
+    for identity in normalized.splitlines():
+        if not identity:
             continue
 
-        name, email = line.split("\x1f", 1)
+        name, email = identity.rsplit(" <", 1)
+        email = email.rstrip(">")
+
         key = email.lower()
 
         if key not in seen:
@@ -53,7 +87,6 @@ def get_contributors(directory: str) -> list[tuple[str, str]]:
 
 
 def github_username(email: str) -> str | None:
-    """Extract GitHub username from GitHub noreply commit email."""
     if email.endswith("@users.noreply.github.com"):
         return email.split("@")[0].split("+")[-1]
 
@@ -66,13 +99,10 @@ def contributor_cell(directory: str) -> str:
     if not contributors:
         return "-"
 
-    creator = contributors[0]
     multiple = len(contributors) > 1
-
     cells = []
 
-    for person in contributors:
-        name, email = person
+    for index, (name, email) in enumerate(contributors):
         username = github_username(email)
 
         if username:
@@ -85,7 +115,7 @@ def contributor_cell(directory: str) -> str:
             label = name
             avatar = ""
 
-        if multiple and person == creator:
+        if multiple and index == 0:
             label += " ⭐ **Creator**"
 
         cells.append(avatar + label)
@@ -94,24 +124,16 @@ def contributor_cell(directory: str) -> str:
 
 
 def build_table() -> str:
-    templates = sorted(
-        d for d in (ROOT / "templates").iterdir() if d.is_dir()
-    )
+    templates = get_templates()
 
     rows = [
         "| Template | Description | Contributors |",
         "| -------- | ----------- | ------------ |",
     ]
 
-    for directory in templates:
-        desc = read_one_line(directory / "description.txt")
-        desc = desc.replace("|", "\\|")
-
-        contributors = contributor_cell(directory.name)
-
-        rows.append(
-            f"| `{directory.name}` | {desc} | {contributors} |"
-        )
+    for name in sorted(templates):
+        desc = templates[name].replace("|", "\\|").replace("\n", " ")
+        rows.append(f"| `{name}` | {desc} | {contributor_cell(name)} |")
 
     return "\n".join(rows)
 
