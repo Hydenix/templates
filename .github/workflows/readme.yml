@@ -1,0 +1,29 @@
+name: readme
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "templates/**"
+      - "scripts/gen_templates_table.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  table:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh templates table
+        run: python3 scripts/gen_templates_table.py
+      - name: Commit if changed
+        run: |
+          if [[ -n "$(git status --porcelain README.md)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "docs: refresh templates table [skip ci]"
+            git push
+          fi
