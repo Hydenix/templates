@@ -23,6 +23,10 @@ Descriptions come from each template's `flake.nix`.
 Contributors are determined from Git history.
 
 <!-- templates-table:start -->
+| Template | Description | Contributors |
+| -------- | ----------- | ------------ |
+| `default` | Hydenix starter configuration (full desktop) | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) ⭐ **Creator**<br><img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `minimal` | Hydenix starter configuration (minimal) | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) ⭐ **Creator**<br><img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
 <!-- templates-table:end -->
 
 ## Adding a template
