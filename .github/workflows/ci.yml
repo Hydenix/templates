@@ -3,7 +3,13 @@ name: ci
 on:
   push:
     branches: [main]
+    paths:
+      - "**/*.nix"
+      - ".github/workflows/ci.yml"
   pull_request:
+    paths:
+      - "**/*.nix"
+      - ".github/workflows/ci.yml"
   workflow_dispatch:
 
 jobs:
