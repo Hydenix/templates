@@ -68,27 +68,27 @@ Contributors are determined from Git history.
 | Template | Description | Contributors |
 | -------- | ----------- | ------------ |
 | `default` | Hydenix starter configuration (full desktop) | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) ⭐ **Creator**<br><img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
-| `dendritic` | Hydenix, dendritic pattern, no extensions, flake.lock | - |
-| `dendritic-ext` | Hydenix, dendritic pattern, with extensions, flake.lock | - |
-| `dendritic-ext-tack` | Hydenix, dendritic pattern, with extensions, tack | - |
-| `dendritic-tack` | Hydenix, dendritic pattern, no extensions, tack | - |
-| `deploy-rs` | Hydenix, remote deploys with deploy-rs, no extensions, flake.lock | - |
-| `deploy-rs-ext` | Hydenix, remote deploys with deploy-rs, with extensions, flake.lock | - |
-| `deploy-rs-ext-tack` | Hydenix, remote deploys with deploy-rs, with extensions, tack | - |
-| `deploy-rs-tack` | Hydenix, remote deploys with deploy-rs, no extensions, tack | - |
-| `flake` | Hydenix, plain flake, no extensions, flake.lock | - |
-| `flake-ext` | Hydenix, plain flake, with extensions, flake.lock | - |
-| `flake-ext-tack` | Hydenix, plain flake, with extensions, tack | - |
-| `flake-parts` | Hydenix, flake-parts, no extensions, flake.lock | - |
-| `flake-parts-ext` | Hydenix, flake-parts, with extensions, flake.lock | - |
-| `flake-parts-ext-tack` | Hydenix, flake-parts, with extensions, tack | - |
-| `flake-parts-tack` | Hydenix, flake-parts, no extensions, tack | - |
-| `flake-tack` | Hydenix, plain flake, no extensions, tack | - |
+| `dendritic` | Hydenix, dendritic pattern, no extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `dendritic-ext` | Hydenix, dendritic pattern, with extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `dendritic-ext-tack` | Hydenix, dendritic pattern, with extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `dendritic-tack` | Hydenix, dendritic pattern, no extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `deploy-rs` | Hydenix, remote deploys with deploy-rs, no extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `deploy-rs-ext` | Hydenix, remote deploys with deploy-rs, with extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `deploy-rs-ext-tack` | Hydenix, remote deploys with deploy-rs, with extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `deploy-rs-tack` | Hydenix, remote deploys with deploy-rs, no extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake` | Hydenix, plain flake, no extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-ext` | Hydenix, plain flake, with extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-ext-tack` | Hydenix, plain flake, with extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-parts` | Hydenix, flake-parts, no extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-parts-ext` | Hydenix, flake-parts, with extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-parts-ext-tack` | Hydenix, flake-parts, with extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-parts-tack` | Hydenix, flake-parts, no extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `flake-tack` | Hydenix, plain flake, no extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
 | `minimal` | Hydenix starter configuration (minimal) | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) ⭐ **Creator**<br><img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
-| `multi-host` | Hydenix, several machines in one flake, no extensions, flake.lock | - |
-| `multi-host-ext` | Hydenix, several machines in one flake, with extensions, flake.lock | - |
-| `multi-host-ext-tack` | Hydenix, several machines in one flake, with extensions, tack | - |
-| `multi-host-tack` | Hydenix, several machines in one flake, no extensions, tack | - |
+| `multi-host` | Hydenix, several machines in one flake, no extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `multi-host-ext` | Hydenix, several machines in one flake, with extensions, flake.lock | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `multi-host-ext-tack` | Hydenix, several machines in one flake, with extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `multi-host-tack` | Hydenix, several machines in one flake, no extensions, tack | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
 <!-- templates-table:end -->
 
 ## Adding or changing a template
