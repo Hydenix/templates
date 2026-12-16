@@ -1,0 +1,14 @@
+# tack update          move every pin
+# tack update <name>   move one
+
+[inputs.hydenix]
+url = "github:Hydenix/shell"
+
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+
+[inputs.extra-pkgs]
+url = "github:Hydenix/extra-pkgs"
+
+[inputs.wallbash]
+url = "github:Hydenix/wallbash"

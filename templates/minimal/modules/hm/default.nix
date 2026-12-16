@@ -14,8 +14,6 @@
   # hydenix home-manager options go here
   hydenix.hm.enable = true;
 
-  # Minimal preset - trim optional extras
-  hydenix.hm.social.enable = false; # discord / telegram / vesktop bundle
-  hydenix.hm.comma.enable = false; # nix-index comma integration
-  # Add more overrides below as needed - full option list in ./docs/options.md
+  # Minimal preset: trim optional extras here.
+  # Options: https://github.com/Hydenix/shell/blob/main/template/docs/options.md
 }

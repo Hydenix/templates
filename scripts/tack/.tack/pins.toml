@@ -1,0 +1,20 @@
+# Pins shared by every `-tack` template. To move them:
+#   cd scripts/tack && tack update && cd ../.. && python3 scripts/gen_templates.py
+
+[inputs.hydenix]
+url = "github:Hydenix/shell"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.import-tree]
+url = "github:denful/import-tree"
+
+[inputs.deploy-rs]
+url = "github:serokell/deploy-rs"
+
+[inputs.extra-pkgs]
+url = "github:Hydenix/extra-pkgs"
+
+[inputs.wallbash]
+url = "github:Hydenix/wallbash"

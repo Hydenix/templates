@@ -1,0 +1,34 @@
+{
+  "extra-pkgs": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "extra-pkgs",
+    "rev": "ec80bd5d8a0903826291af259011580d4a42a58a",
+    "narHash": "sha256-qMtMypoIlKEu1jtdnzxtdzYbtCY8KdWi7oKW4/049Vk=",
+    "lastModified": 1797407210
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493
+  },
+  "hydenix": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "shell",
+    "rev": "7aaf0594a07c08ce25470d70ee7b046abd9752a2",
+    "narHash": "sha256-/ZP64IL7vkjrFiqqDJaINbB/rB9EVjixaaHCM2iDhwY=",
+    "lastModified": 1797407914
+  },
+  "wallbash": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "wallbash",
+    "rev": "68b3746b8b5d53299b3da33b69880ce76a593e1b",
+    "narHash": "sha256-XwiGwfOWhV9u7j8X56I50WRbodvKAsfQ1plQu39m4pk=",
+    "lastModified": 1797407813
+  }
+}

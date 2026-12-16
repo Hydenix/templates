@@ -1,0 +1,5 @@
+# tack update          move every pin
+# tack update <name>   move one
+
+[inputs.hydenix]
+url = "github:Hydenix/shell"

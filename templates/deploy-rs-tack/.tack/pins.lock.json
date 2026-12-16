@@ -1,0 +1,18 @@
+{
+  "deploy-rs": {
+    "type": "github",
+    "owner": "serokell",
+    "repo": "deploy-rs",
+    "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
+    "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
+    "lastModified": 1797272072
+  },
+  "hydenix": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "shell",
+    "rev": "7aaf0594a07c08ce25470d70ee7b046abd9752a2",
+    "narHash": "sha256-/ZP64IL7vkjrFiqqDJaINbB/rB9EVjixaaHCM2iDhwY=",
+    "lastModified": 1797407914
+  }
+}

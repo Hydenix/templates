@@ -1,0 +1,14 @@
+# tack update          move every pin
+# tack update <name>   move one
+
+[inputs.hydenix]
+url = "github:Hydenix/shell"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.extra-pkgs]
+url = "github:Hydenix/extra-pkgs"
+
+[inputs.wallbash]
+url = "github:Hydenix/wallbash"

@@ -1,0 +1,18 @@
+{
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493
+  },
+  "hydenix": {
+    "type": "github",
+    "owner": "Hydenix",
+    "repo": "shell",
+    "rev": "7aaf0594a07c08ce25470d70ee7b046abd9752a2",
+    "narHash": "sha256-/ZP64IL7vkjrFiqqDJaINbB/rB9EVjixaaHCM2iDhwY=",
+    "lastModified": 1797407914
+  }
+}

@@ -1,20 +1,62 @@
-# Hydenix Templates
+<p align="center">
+  <img alt="header" src="https://shieldcn.dev/header/glow.svg?title=templates&amp;subtitle=starter+configs+for+hydenix&amp;logo=https%3A%2F%2Fraw.githubusercontent.com%2FHydenix%2F.github%2Fmain%2Fimg%2Fhydenix-icon-snowflake-hex-dark.svg&amp;mode=dark" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Hydenix/templates"><img alt="GitHub stars" src="https://shieldcn.dev/github/Hydenix/templates/stars.svg" /></a>
+  <a href="https://github.com/Hydenix/templates/commits"><img alt="Last commit" src="https://shieldcn.dev/github/Hydenix/templates/last-commit.svg" /></a>
+  <a href="https://github.com/Hydenix/templates/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/Hydenix/templates/actions/workflows/ci.yml/badge.svg" /></a>
+</p>
+
+## Overview
 
 Starter configurations for [Hydenix/shell](https://github.com/Hydenix/shell), the NixOS implementation of HyDE.
 
-## Usage
+- 🚀 One command to start a config
+- 🖥️ Full desktop or minimal
+- 🔍 New templates are discovered automatically
 
-Pick a template and initialize your flake from it:
+## Try one in a VM
 
 ```bash
-# full desktop
-nix flake init -t github:Hydenix/templates#default
-
-# lighter system (social, comma disabled)
-nix flake init -t github:Hydenix/templates#minimal
+nix run github:Hydenix/templates                      # help and the list of templates
+nix run github:Hydenix/templates -- flake-parts-ext   # boot that template
+nix run github:Hydenix/templates#dendritic            # same thing, as an app
+nix run github:Hydenix/templates -- multi-host --host laptop
 ```
 
-Then follow the `FOLLOW THE BELOW INSTRUCTIONS` comments in the generated `configuration.nix` line by line (username, hostname, timezone, locale, hardware modules).
+Needs x86_64 Linux with KVM and a graphical session. The disk image (`<template>.qcow2`) is written
+to the current directory; delete it to start fresh. Log in as `hydenix` / `hydenix`.
+
+## Use one
+
+```bash
+mkdir hydenix && cd hydenix
+nix flake init -t github:Hydenix/templates#<template>
+git init && git add .
+```
+
+Then change the user, timezone, locale and hardware configuration before switching.
+
+## Pick a template
+
+Names are `<layout>[-ext][-tack]`.
+
+| Layout | For |
+| ------ | --- |
+| `flake` | a normal flake, one machine |
+| `flake-parts` | outputs split with flake-parts |
+| `dendritic` | one feature per file, all loaded by import-tree |
+| `deploy-rs` | deploying to a remote machine |
+| `multi-host` | several machines (multi-machine) sharing one config |
+
+| Suffix | Meaning |
+| ------ | ------- |
+| none | versions locked in `flake.lock`, no extensions |
+| `-ext` | adds [extra-pkgs](https://github.com/Hydenix/extra-pkgs) and [wallbash](https://github.com/Hydenix/wallbash) |
+| `-tack` | versions pinned in `.tack/` instead of `flake.lock` |
+
+`default` (full desktop) and `minimal` are the two hand-written starters.
 
 ## Available templates
 
@@ -26,29 +68,55 @@ Contributors are determined from Git history.
 | Template | Description | Contributors |
 | -------- | ----------- | ------------ |
 | `default` | Hydenix starter configuration (full desktop) | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) ⭐ **Creator**<br><img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `dendritic` | Hydenix, dendritic pattern, no extensions, flake.lock | - |
+| `dendritic-ext` | Hydenix, dendritic pattern, with extensions, flake.lock | - |
+| `dendritic-ext-tack` | Hydenix, dendritic pattern, with extensions, tack | - |
+| `dendritic-tack` | Hydenix, dendritic pattern, no extensions, tack | - |
+| `deploy-rs` | Hydenix, remote deploys with deploy-rs, no extensions, flake.lock | - |
+| `deploy-rs-ext` | Hydenix, remote deploys with deploy-rs, with extensions, flake.lock | - |
+| `deploy-rs-ext-tack` | Hydenix, remote deploys with deploy-rs, with extensions, tack | - |
+| `deploy-rs-tack` | Hydenix, remote deploys with deploy-rs, no extensions, tack | - |
+| `flake` | Hydenix, plain flake, no extensions, flake.lock | - |
+| `flake-ext` | Hydenix, plain flake, with extensions, flake.lock | - |
+| `flake-ext-tack` | Hydenix, plain flake, with extensions, tack | - |
+| `flake-parts` | Hydenix, flake-parts, no extensions, flake.lock | - |
+| `flake-parts-ext` | Hydenix, flake-parts, with extensions, flake.lock | - |
+| `flake-parts-ext-tack` | Hydenix, flake-parts, with extensions, tack | - |
+| `flake-parts-tack` | Hydenix, flake-parts, no extensions, tack | - |
+| `flake-tack` | Hydenix, plain flake, no extensions, tack | - |
 | `minimal` | Hydenix starter configuration (minimal) | <img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) ⭐ **Creator**<br><img src="https://github.com/ClementBobin.png?size=40" width="20" height="20" alt="@ClementBobin" /> [@ClementBobin](https://github.com/ClementBobin) |
+| `multi-host` | Hydenix, several machines in one flake, no extensions, flake.lock | - |
+| `multi-host-ext` | Hydenix, several machines in one flake, with extensions, flake.lock | - |
+| `multi-host-ext-tack` | Hydenix, several machines in one flake, with extensions, tack | - |
+| `multi-host-tack` | Hydenix, several machines in one flake, no extensions, tack | - |
 <!-- templates-table:end -->
 
-## Adding a template
+## Adding or changing a template
 
-Adding a template requires no flake edits - it is auto-discovered:
+Everything except `default` and `minimal` is generated. Edit `scripts/gen_templates.py`, then:
 
 ```bash
-cp -r templates/default templates/mysetup
-git add templates/mysetup && git commit -m "feat: add mysetup template" && git push
+python3 scripts/gen_templates.py
+git add templates
 ```
 
-Rules:
+To move the versions used by the `-tack` templates:
 
-- every template directory must contain a self-contained `flake.nix`
-- pin your template against a released tag for stability if you like:
-  `hydenix.url = "github:Hydenix/shell/v1.2.3";` (default: `github:Hydenix/shell`)
-- keep per-template `flake.lock` out of git unless the template is meant to be frozen (users lock on first build)
-- the README table between the `templates-table` markers is bot-maintained - don't edit it by hand, CI will overwrite your change
+```bash
+(cd scripts/tack && tack update)
+python3 scripts/gen_templates.py
+```
+
+A hand-written template is just a new directory under `templates/` with its own `flake.nix`;
+it is discovered automatically.
+
+The table between the `templates-table` markers is bot-maintained.
 
 ## CI
 
-`.github/workflows/ci.yml` discovers every template directory and runs
-`nix flake check` on each (evaluation only, no build). Add a heavier build
-matrix later only if your templates start roting - eval catches module
-renames and typos, which is most of the drift risk.
+`.github/workflows/ci.yml` checks that the generated templates match the generator and runs
+`nix flake check --no-build` on each one (evaluation only).
+
+<p align="center">
+  <a href="https://github.com/Hydenix/templates/graphs/contributors"><img alt="contributors" src="https://shieldcn.dev/contributors/Hydenix/templates.svg?mode=dark" /></a>
+</p>
